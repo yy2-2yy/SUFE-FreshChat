@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://citymjhstvqweoqihcu.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_uKRKMeSsKDrIkpAayZfshg_WhUUYxFc";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpdGl5bWpoc3R2cXdlb3FpaGN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM0MjUwMDYsImV4cCI6MjA5OTAwMTAwNn0.Secr1HZgKeFkf3MI3Y_ch3s-nsn3IQAnVPH4xmE5e50";
 
 const ADMIN_PASSWORD = "admin123";
 const USER_KEY = "freshchat_user_v2";
