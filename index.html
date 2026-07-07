@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshChat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="phone" aria-label="FreshChat 移动端原型">
+        <header class="topbar" id="topbar">
+          <button class="icon-button" id="backButton" aria-label="返回">‹</button>
+          <div class="title-wrap">
+            <h1 id="pageTitle">FreshChat</h1>
+          </div>
+          <div class="top-actions">
+            <button class="text-button" id="mineButton">我的</button>
+            <button class="text-button admin-entry" id="adminButton">管理员</button>
+          </div>
+        </header>
+
+        <section class="notice" id="privacyNotice">
+          <span class="lock">▣</span>
+          <span>在这里，提问或分享任何事，你的身份会被保护 ✨</span>
+        </section>
+
+        <section class="admin-badge hidden" id="adminBadge">
+          <span>管理员视角</span>
+          <strong>管理员｜清风暖阳</strong>
+        </section>
+
+        <section class="view chat-view" id="chatView">
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <section class="view detail-view hidden" id="detailView">
+          <div id="detailContent"></div>
+        </section>
+
+        <section class="view mine-view hidden" id="mineView">
+          <div id="mineContent"></div>
+        </section>
+
+        <form class="composer" id="composer">
+          <div class="reply-bar hidden" id="replyBar">
+            <div>
+              <strong id="replyName">回复</strong>
+              <p id="replyPreview"></p>
+            </div>
+            <button type="button" class="icon-button small" id="cancelReply" aria-label="取消回复">×</button>
+          </div>
+          <div class="input-row">
+            <button class="icon-button image-button" id="imageButton" type="button" aria-label="图片">▧</button>
+            <input class="file-input" id="imageInput" type="file" accept="image/*" />
+            <input id="messageInput" type="text" placeholder="匿名提问或分享..." maxlength="180" autocomplete="off" />
+            <button class="send-button" type="submit" aria-label="发送">➤</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog class="modal" id="passwordModal">
+      <form class="modal-card" id="passwordForm">
+        <h2>进入管理员视角</h2>
+        <p>请输入管理员密码。</p>
+        <input id="passwordInput" type="password" placeholder="管理员密码" autocomplete="current-password" />
+        <p class="error hidden" id="passwordError">密码不正确</p>
+        <div class="modal-actions">
+          <button type="button" class="ghost-button" id="cancelPassword">取消</button>
+          <button type="submit" class="primary-button">进入</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="confirmModal">
+      <form method="dialog" class="modal-card">
+        <h2>确认删除这条消息？</h2>
+        <p>删除后，该消息在普通用户界面中不再显示。</p>
+        <div class="modal-actions">
+          <button type="button" class="ghost-button" id="cancelDelete">取消</button>
+          <button type="button" class="danger-button" id="confirmDelete">删除</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
